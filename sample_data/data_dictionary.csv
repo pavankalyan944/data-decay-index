@@ -1,0 +1,43 @@
+profile_name,task_type,column_name,column_type,description,unit,normal_mean,normal_std,allowed_min,allowed_max,whole_numbers_only,role_in_scenarios
+credit_default,classification,annual_income,feature,Customer yearly income,EUR,55000,18000,8000,250000,False,moves in S6 (benign seasonal shift)
+credit_default,classification,loan_amount,feature,Size of the loan,EUR,15000,8000,500,100000,False,moves in S6 (benign seasonal shift)
+credit_default,classification,credit_score,feature,Credit bureau score,points,650,70,300,850,True,moves in S2/S3 (harmful drift)
+credit_default,classification,debt_to_income_ratio,feature,Monthly debt payments divided by monthly income,ratio,0.32,0.12,0.0,1.5,False,moves in S2/S3 (harmful drift); has a curved effect on the target
+credit_default,classification,years_employed,feature,Years with current employer,years,6,4,0,45,False,
+credit_default,classification,number_of_late_payments,feature,Late payments in the last 2 years,count,1.5,1.5,0,20,True,
+credit_default,classification,target,target,"1 = customer defaulted on the loan, 0 = customer repaid normally",,,,,,True,rule changes in S4 (concept drift)
+customer_churn,classification,monthly_charges,feature,Amount billed per month,EUR,70,25,15,250,False,moves in S2/S3 (harmful drift); has a curved effect on the target
+customer_churn,classification,tenure_months,feature,How long the customer has been subscribed,months,30,18,0,120,True,
+customer_churn,classification,support_tickets,feature,Support requests in the last 3 months,count,2,1.5,0,30,True,moves in S2/S3 (harmful drift); moves in S6 (benign seasonal shift)
+customer_churn,classification,monthly_usage_hours,feature,Hours the product was used last month,hours,40,15,0,200,False,moves in S6 (benign seasonal shift)
+customer_churn,classification,discount_percent,feature,Discount currently applied,percent,10,6,0,60,False,
+customer_churn,classification,contract_months_remaining,feature,Months left on the current contract,months,8,5,0,36,True,
+customer_churn,classification,target,target,"1 = customer cancelled the subscription, 0 = customer stayed",,,,,,True,rule changes in S4 (concept drift)
+predictive_maintenance,classification,air_temperature_c,feature,Factory air temperature,degrees C,25,4,-10,60,False,moves in S6 (benign seasonal shift)
+predictive_maintenance,classification,machine_temperature_c,feature,Machine core temperature,degrees C,70,8,20,150,False,moves in S2/S3 (harmful drift); has a curved effect on the target
+predictive_maintenance,classification,rotational_speed_rpm,feature,Spindle rotation speed,rpm,1500,180,500,3500,True,moves in S6 (benign seasonal shift)
+predictive_maintenance,classification,torque_nm,feature,Torque on the spindle,Nm,40,10,0,120,False,
+predictive_maintenance,classification,tool_wear_minutes,feature,Minutes the current tool has been used,minutes,110,60,0,400,True,
+predictive_maintenance,classification,vibration_mm_s,feature,Vibration speed measured on the housing,mm/s,3,1,0,20,False,moves in S2/S3 (harmful drift)
+predictive_maintenance,classification,target,target,"1 = machine failed, 0 = machine kept running",,,,,,True,rule changes in S4 (concept drift)
+energy_consumption,regression,outdoor_temperature_c,feature,Average outdoor temperature of the day,degrees C,18,7,-20,50,False,moves in S2/S3 (harmful drift); has a curved effect on the target
+energy_consumption,regression,building_size_m2,feature,Floor area of the building,m2,1200,400,100,6000,False,
+energy_consumption,regression,occupancy_count,feature,People in the building that day,people,80,30,0,500,True,moves in S2/S3 (harmful drift); moves in S6 (benign seasonal shift)
+energy_consumption,regression,operating_hours,feature,Hours the building was open,hours,10,3,0,24,False,moves in S6 (benign seasonal shift)
+energy_consumption,regression,insulation_rating,feature,"Insulation quality (1 = poor, 5 = excellent)",rating,3,1,1,5,False,
+energy_consumption,regression,equipment_age_years,feature,Average age of heating/cooling equipment,years,8,4,0,40,False,
+energy_consumption,regression,target,target,Daily electricity consumption of the building in kWh,,,,,,False,rule changes in S4 (concept drift)
+housing_value,regression,floor_area_m2,feature,Living area,m2,110,35,20,500,False,moves in S2/S3 (harmful drift); has a curved effect on the target
+housing_value,regression,distance_to_city_km,feature,Distance to the city centre,km,12,7,0,80,False,moves in S2/S3 (harmful drift)
+housing_value,regression,number_of_rooms,feature,Number of rooms,rooms,4,1.3,1,12,True,
+housing_value,regression,building_age_years,feature,Age of the building,years,30,18,0,150,True,moves in S6 (benign seasonal shift)
+housing_value,regression,crime_rate_index,feature,"Local crime index (0 = none, 100 = very high)",index,40,15,0,100,False,moves in S6 (benign seasonal shift)
+housing_value,regression,school_rating,feature,Quality of nearby schools (1 to 10),rating,6,2,1,10,False,
+housing_value,regression,target,target,Market value of the apartment in thousand EUR,,,,,,False,rule changes in S4 (concept drift)
+delivery_time,regression,distance_km,feature,Route distance,km,250,120,5,1500,False,
+delivery_time,regression,package_weight_kg,feature,Weight of the shipment,kg,12,8,0.1,200,False,moves in S6 (benign seasonal shift)
+delivery_time,regression,traffic_index,feature,"Traffic level on the route (0 = empty, 10 = jammed)",index,5,2,0,20,False,moves in S2/S3 (harmful drift); has a curved effect on the target
+delivery_time,regression,number_of_stops,feature,Stops on the route before this delivery,count,6,3,1,40,True,moves in S6 (benign seasonal shift)
+delivery_time,regression,warehouse_load_percent,feature,How full the dispatch warehouse is,percent,65,15,0,100,False,
+delivery_time,regression,weather_severity,feature,"Bad weather level (0 = clear, 10 = storm)",index,2,1.2,0,10,False,moves in S2/S3 (harmful drift)
+delivery_time,regression,target,target,Total delivery time in hours,,,,,,False,rule changes in S4 (concept drift)

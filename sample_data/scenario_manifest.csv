@@ -1,0 +1,181 @@
+profile_name,scenario_name,window_number,mean_shift_in_std,shifted_features,concept_drift_share,missing_share,outlier_share,noise_strength_in_std,expected_effect
+credit_default,S1_stable,1,0.0,,0.0,0.0,0.0,0.0,No change. A model should keep its performance.
+credit_default,S1_stable,2,0.0,,0.0,0.0,0.0,0.0,No change. A model should keep its performance.
+credit_default,S1_stable,3,0.0,,0.0,0.0,0.0,0.0,No change. A model should keep its performance.
+credit_default,S1_stable,4,0.0,,0.0,0.0,0.0,0.0,No change. A model should keep its performance.
+credit_default,S1_stable,5,0.0,,0.0,0.0,0.0,0.0,No change. A model should keep its performance.
+credit_default,S2_gradual_drift,1,0.6,debt_to_income_ratio (+0.6 std); credit_score (-0.6 std),0.0,0.0,0.0,0.0,Inputs move steadily outside their normal range. Performance should fall more each window.
+credit_default,S2_gradual_drift,2,1.2,debt_to_income_ratio (+1.2 std); credit_score (-1.2 std),0.0,0.0,0.0,0.0,Inputs move steadily outside their normal range. Performance should fall more each window.
+credit_default,S2_gradual_drift,3,1.8,debt_to_income_ratio (+1.8 std); credit_score (-1.8 std),0.0,0.0,0.0,0.0,Inputs move steadily outside their normal range. Performance should fall more each window.
+credit_default,S2_gradual_drift,4,2.4,debt_to_income_ratio (+2.4 std); credit_score (-2.4 std),0.0,0.0,0.0,0.0,Inputs move steadily outside their normal range. Performance should fall more each window.
+credit_default,S2_gradual_drift,5,3.0,debt_to_income_ratio (+3.0 std); credit_score (-3.0 std),0.0,0.0,0.0,0.0,Inputs move steadily outside their normal range. Performance should fall more each window.
+credit_default,S3_sudden_drift,1,0.0,,0.0,0.0,0.0,0.0,Inputs jump outside their normal range at one window. Performance should drop from that window.
+credit_default,S3_sudden_drift,2,0.0,,0.0,0.0,0.0,0.0,Inputs jump outside their normal range at one window. Performance should drop from that window.
+credit_default,S3_sudden_drift,3,2.5,debt_to_income_ratio (+2.5 std); credit_score (-2.5 std),0.0,0.0,0.0,0.0,Inputs jump outside their normal range at one window. Performance should drop from that window.
+credit_default,S3_sudden_drift,4,2.5,debt_to_income_ratio (+2.5 std); credit_score (-2.5 std),0.0,0.0,0.0,0.0,Inputs jump outside their normal range at one window. Performance should drop from that window.
+credit_default,S3_sudden_drift,5,2.5,debt_to_income_ratio (+2.5 std); credit_score (-2.5 std),0.0,0.0,0.0,0.0,Inputs jump outside their normal range at one window. Performance should drop from that window.
+credit_default,S4_concept_drift,1,0.0,,0.2,0.0,0.0,0.0,Inputs look the same but their link to the target changes. Performance should fall while input drift tests stay quiet.
+credit_default,S4_concept_drift,2,0.0,,0.4,0.0,0.0,0.0,Inputs look the same but their link to the target changes. Performance should fall while input drift tests stay quiet.
+credit_default,S4_concept_drift,3,0.0,,0.6,0.0,0.0,0.0,Inputs look the same but their link to the target changes. Performance should fall while input drift tests stay quiet.
+credit_default,S4_concept_drift,4,0.0,,0.8,0.0,0.0,0.0,Inputs look the same but their link to the target changes. Performance should fall while input drift tests stay quiet.
+credit_default,S4_concept_drift,5,0.0,,1.0,0.0,0.0,0.0,Inputs look the same but their link to the target changes. Performance should fall while input drift tests stay quiet.
+credit_default,S5_data_quality_decay,1,0.0,,0.0,0.03,0.01,0.1,"Rising missing, corrupted and noisy values. Performance should fall."
+credit_default,S5_data_quality_decay,2,0.0,,0.0,0.06,0.02,0.2,"Rising missing, corrupted and noisy values. Performance should fall."
+credit_default,S5_data_quality_decay,3,0.0,,0.0,0.09,0.03,0.3,"Rising missing, corrupted and noisy values. Performance should fall."
+credit_default,S5_data_quality_decay,4,0.0,,0.0,0.12,0.04,0.4,"Rising missing, corrupted and noisy values. Performance should fall."
+credit_default,S5_data_quality_decay,5,0.0,,0.0,0.15,0.05,0.5,"Rising missing, corrupted and noisy values. Performance should fall."
+credit_default,S6_benign_shift,1,0.571,annual_income (+0.571 std); loan_amount (+0.571 std),0.0,0.0,0.0,0.0,Inputs move but stay inside the normal range and the true rule is unchanged. Performance should hold; any alarm is a false alarm.
+credit_default,S6_benign_shift,2,0.353,annual_income (+0.353 std); loan_amount (+0.353 std),0.0,0.0,0.0,0.0,Inputs move but stay inside the normal range and the true rule is unchanged. Performance should hold; any alarm is a false alarm.
+credit_default,S6_benign_shift,3,-0.353,annual_income (-0.353 std); loan_amount (-0.353 std),0.0,0.0,0.0,0.0,Inputs move but stay inside the normal range and the true rule is unchanged. Performance should hold; any alarm is a false alarm.
+credit_default,S6_benign_shift,4,-0.571,annual_income (-0.571 std); loan_amount (-0.571 std),0.0,0.0,0.0,0.0,Inputs move but stay inside the normal range and the true rule is unchanged. Performance should hold; any alarm is a false alarm.
+credit_default,S6_benign_shift,5,-0.0,annual_income (-0.0 std); loan_amount (-0.0 std),0.0,0.0,0.0,0.0,Inputs move but stay inside the normal range and the true rule is unchanged. Performance should hold; any alarm is a false alarm.
+customer_churn,S1_stable,1,0.0,,0.0,0.0,0.0,0.0,No change. A model should keep its performance.
+customer_churn,S1_stable,2,0.0,,0.0,0.0,0.0,0.0,No change. A model should keep its performance.
+customer_churn,S1_stable,3,0.0,,0.0,0.0,0.0,0.0,No change. A model should keep its performance.
+customer_churn,S1_stable,4,0.0,,0.0,0.0,0.0,0.0,No change. A model should keep its performance.
+customer_churn,S1_stable,5,0.0,,0.0,0.0,0.0,0.0,No change. A model should keep its performance.
+customer_churn,S2_gradual_drift,1,0.6,monthly_charges (+0.6 std); support_tickets (+0.6 std),0.0,0.0,0.0,0.0,Inputs move steadily outside their normal range. Performance should fall more each window.
+customer_churn,S2_gradual_drift,2,1.2,monthly_charges (+1.2 std); support_tickets (+1.2 std),0.0,0.0,0.0,0.0,Inputs move steadily outside their normal range. Performance should fall more each window.
+customer_churn,S2_gradual_drift,3,1.8,monthly_charges (+1.8 std); support_tickets (+1.8 std),0.0,0.0,0.0,0.0,Inputs move steadily outside their normal range. Performance should fall more each window.
+customer_churn,S2_gradual_drift,4,2.4,monthly_charges (+2.4 std); support_tickets (+2.4 std),0.0,0.0,0.0,0.0,Inputs move steadily outside their normal range. Performance should fall more each window.
+customer_churn,S2_gradual_drift,5,3.0,monthly_charges (+3.0 std); support_tickets (+3.0 std),0.0,0.0,0.0,0.0,Inputs move steadily outside their normal range. Performance should fall more each window.
+customer_churn,S3_sudden_drift,1,0.0,,0.0,0.0,0.0,0.0,Inputs jump outside their normal range at one window. Performance should drop from that window.
+customer_churn,S3_sudden_drift,2,0.0,,0.0,0.0,0.0,0.0,Inputs jump outside their normal range at one window. Performance should drop from that window.
+customer_churn,S3_sudden_drift,3,2.5,monthly_charges (+2.5 std); support_tickets (+2.5 std),0.0,0.0,0.0,0.0,Inputs jump outside their normal range at one window. Performance should drop from that window.
+customer_churn,S3_sudden_drift,4,2.5,monthly_charges (+2.5 std); support_tickets (+2.5 std),0.0,0.0,0.0,0.0,Inputs jump outside their normal range at one window. Performance should drop from that window.
+customer_churn,S3_sudden_drift,5,2.5,monthly_charges (+2.5 std); support_tickets (+2.5 std),0.0,0.0,0.0,0.0,Inputs jump outside their normal range at one window. Performance should drop from that window.
+customer_churn,S4_concept_drift,1,0.0,,0.2,0.0,0.0,0.0,Inputs look the same but their link to the target changes. Performance should fall while input drift tests stay quiet.
+customer_churn,S4_concept_drift,2,0.0,,0.4,0.0,0.0,0.0,Inputs look the same but their link to the target changes. Performance should fall while input drift tests stay quiet.
+customer_churn,S4_concept_drift,3,0.0,,0.6,0.0,0.0,0.0,Inputs look the same but their link to the target changes. Performance should fall while input drift tests stay quiet.
+customer_churn,S4_concept_drift,4,0.0,,0.8,0.0,0.0,0.0,Inputs look the same but their link to the target changes. Performance should fall while input drift tests stay quiet.
+customer_churn,S4_concept_drift,5,0.0,,1.0,0.0,0.0,0.0,Inputs look the same but their link to the target changes. Performance should fall while input drift tests stay quiet.
+customer_churn,S5_data_quality_decay,1,0.0,,0.0,0.03,0.01,0.1,"Rising missing, corrupted and noisy values. Performance should fall."
+customer_churn,S5_data_quality_decay,2,0.0,,0.0,0.06,0.02,0.2,"Rising missing, corrupted and noisy values. Performance should fall."
+customer_churn,S5_data_quality_decay,3,0.0,,0.0,0.09,0.03,0.3,"Rising missing, corrupted and noisy values. Performance should fall."
+customer_churn,S5_data_quality_decay,4,0.0,,0.0,0.12,0.04,0.4,"Rising missing, corrupted and noisy values. Performance should fall."
+customer_churn,S5_data_quality_decay,5,0.0,,0.0,0.15,0.05,0.5,"Rising missing, corrupted and noisy values. Performance should fall."
+customer_churn,S6_benign_shift,1,0.571,monthly_usage_hours (-0.571 std); support_tickets (-0.571 std),0.0,0.0,0.0,0.0,Inputs move but stay inside the normal range and the true rule is unchanged. Performance should hold; any alarm is a false alarm.
+customer_churn,S6_benign_shift,2,0.353,monthly_usage_hours (-0.353 std); support_tickets (-0.353 std),0.0,0.0,0.0,0.0,Inputs move but stay inside the normal range and the true rule is unchanged. Performance should hold; any alarm is a false alarm.
+customer_churn,S6_benign_shift,3,-0.353,monthly_usage_hours (+0.353 std); support_tickets (+0.353 std),0.0,0.0,0.0,0.0,Inputs move but stay inside the normal range and the true rule is unchanged. Performance should hold; any alarm is a false alarm.
+customer_churn,S6_benign_shift,4,-0.571,monthly_usage_hours (+0.571 std); support_tickets (+0.571 std),0.0,0.0,0.0,0.0,Inputs move but stay inside the normal range and the true rule is unchanged. Performance should hold; any alarm is a false alarm.
+customer_churn,S6_benign_shift,5,-0.0,monthly_usage_hours (+0.0 std); support_tickets (+0.0 std),0.0,0.0,0.0,0.0,Inputs move but stay inside the normal range and the true rule is unchanged. Performance should hold; any alarm is a false alarm.
+predictive_maintenance,S1_stable,1,0.0,,0.0,0.0,0.0,0.0,No change. A model should keep its performance.
+predictive_maintenance,S1_stable,2,0.0,,0.0,0.0,0.0,0.0,No change. A model should keep its performance.
+predictive_maintenance,S1_stable,3,0.0,,0.0,0.0,0.0,0.0,No change. A model should keep its performance.
+predictive_maintenance,S1_stable,4,0.0,,0.0,0.0,0.0,0.0,No change. A model should keep its performance.
+predictive_maintenance,S1_stable,5,0.0,,0.0,0.0,0.0,0.0,No change. A model should keep its performance.
+predictive_maintenance,S2_gradual_drift,1,0.6,machine_temperature_c (+0.6 std); vibration_mm_s (+0.6 std),0.0,0.0,0.0,0.0,Inputs move steadily outside their normal range. Performance should fall more each window.
+predictive_maintenance,S2_gradual_drift,2,1.2,machine_temperature_c (+1.2 std); vibration_mm_s (+1.2 std),0.0,0.0,0.0,0.0,Inputs move steadily outside their normal range. Performance should fall more each window.
+predictive_maintenance,S2_gradual_drift,3,1.8,machine_temperature_c (+1.8 std); vibration_mm_s (+1.8 std),0.0,0.0,0.0,0.0,Inputs move steadily outside their normal range. Performance should fall more each window.
+predictive_maintenance,S2_gradual_drift,4,2.4,machine_temperature_c (+2.4 std); vibration_mm_s (+2.4 std),0.0,0.0,0.0,0.0,Inputs move steadily outside their normal range. Performance should fall more each window.
+predictive_maintenance,S2_gradual_drift,5,3.0,machine_temperature_c (+3.0 std); vibration_mm_s (+3.0 std),0.0,0.0,0.0,0.0,Inputs move steadily outside their normal range. Performance should fall more each window.
+predictive_maintenance,S3_sudden_drift,1,0.0,,0.0,0.0,0.0,0.0,Inputs jump outside their normal range at one window. Performance should drop from that window.
+predictive_maintenance,S3_sudden_drift,2,0.0,,0.0,0.0,0.0,0.0,Inputs jump outside their normal range at one window. Performance should drop from that window.
+predictive_maintenance,S3_sudden_drift,3,2.5,machine_temperature_c (+2.5 std); vibration_mm_s (+2.5 std),0.0,0.0,0.0,0.0,Inputs jump outside their normal range at one window. Performance should drop from that window.
+predictive_maintenance,S3_sudden_drift,4,2.5,machine_temperature_c (+2.5 std); vibration_mm_s (+2.5 std),0.0,0.0,0.0,0.0,Inputs jump outside their normal range at one window. Performance should drop from that window.
+predictive_maintenance,S3_sudden_drift,5,2.5,machine_temperature_c (+2.5 std); vibration_mm_s (+2.5 std),0.0,0.0,0.0,0.0,Inputs jump outside their normal range at one window. Performance should drop from that window.
+predictive_maintenance,S4_concept_drift,1,0.0,,0.2,0.0,0.0,0.0,Inputs look the same but their link to the target changes. Performance should fall while input drift tests stay quiet.
+predictive_maintenance,S4_concept_drift,2,0.0,,0.4,0.0,0.0,0.0,Inputs look the same but their link to the target changes. Performance should fall while input drift tests stay quiet.
+predictive_maintenance,S4_concept_drift,3,0.0,,0.6,0.0,0.0,0.0,Inputs look the same but their link to the target changes. Performance should fall while input drift tests stay quiet.
+predictive_maintenance,S4_concept_drift,4,0.0,,0.8,0.0,0.0,0.0,Inputs look the same but their link to the target changes. Performance should fall while input drift tests stay quiet.
+predictive_maintenance,S4_concept_drift,5,0.0,,1.0,0.0,0.0,0.0,Inputs look the same but their link to the target changes. Performance should fall while input drift tests stay quiet.
+predictive_maintenance,S5_data_quality_decay,1,0.0,,0.0,0.03,0.01,0.1,"Rising missing, corrupted and noisy values. Performance should fall."
+predictive_maintenance,S5_data_quality_decay,2,0.0,,0.0,0.06,0.02,0.2,"Rising missing, corrupted and noisy values. Performance should fall."
+predictive_maintenance,S5_data_quality_decay,3,0.0,,0.0,0.09,0.03,0.3,"Rising missing, corrupted and noisy values. Performance should fall."
+predictive_maintenance,S5_data_quality_decay,4,0.0,,0.0,0.12,0.04,0.4,"Rising missing, corrupted and noisy values. Performance should fall."
+predictive_maintenance,S5_data_quality_decay,5,0.0,,0.0,0.15,0.05,0.5,"Rising missing, corrupted and noisy values. Performance should fall."
+predictive_maintenance,S6_benign_shift,1,0.571,air_temperature_c (+0.571 std); rotational_speed_rpm (+0.571 std),0.0,0.0,0.0,0.0,Inputs move but stay inside the normal range and the true rule is unchanged. Performance should hold; any alarm is a false alarm.
+predictive_maintenance,S6_benign_shift,2,0.353,air_temperature_c (+0.353 std); rotational_speed_rpm (+0.353 std),0.0,0.0,0.0,0.0,Inputs move but stay inside the normal range and the true rule is unchanged. Performance should hold; any alarm is a false alarm.
+predictive_maintenance,S6_benign_shift,3,-0.353,air_temperature_c (-0.353 std); rotational_speed_rpm (-0.353 std),0.0,0.0,0.0,0.0,Inputs move but stay inside the normal range and the true rule is unchanged. Performance should hold; any alarm is a false alarm.
+predictive_maintenance,S6_benign_shift,4,-0.571,air_temperature_c (-0.571 std); rotational_speed_rpm (-0.571 std),0.0,0.0,0.0,0.0,Inputs move but stay inside the normal range and the true rule is unchanged. Performance should hold; any alarm is a false alarm.
+predictive_maintenance,S6_benign_shift,5,-0.0,air_temperature_c (-0.0 std); rotational_speed_rpm (-0.0 std),0.0,0.0,0.0,0.0,Inputs move but stay inside the normal range and the true rule is unchanged. Performance should hold; any alarm is a false alarm.
+energy_consumption,S1_stable,1,0.0,,0.0,0.0,0.0,0.0,No change. A model should keep its performance.
+energy_consumption,S1_stable,2,0.0,,0.0,0.0,0.0,0.0,No change. A model should keep its performance.
+energy_consumption,S1_stable,3,0.0,,0.0,0.0,0.0,0.0,No change. A model should keep its performance.
+energy_consumption,S1_stable,4,0.0,,0.0,0.0,0.0,0.0,No change. A model should keep its performance.
+energy_consumption,S1_stable,5,0.0,,0.0,0.0,0.0,0.0,No change. A model should keep its performance.
+energy_consumption,S2_gradual_drift,1,0.6,outdoor_temperature_c (+0.6 std); occupancy_count (+0.6 std),0.0,0.0,0.0,0.0,Inputs move steadily outside their normal range. Performance should fall more each window.
+energy_consumption,S2_gradual_drift,2,1.2,outdoor_temperature_c (+1.2 std); occupancy_count (+1.2 std),0.0,0.0,0.0,0.0,Inputs move steadily outside their normal range. Performance should fall more each window.
+energy_consumption,S2_gradual_drift,3,1.8,outdoor_temperature_c (+1.8 std); occupancy_count (+1.8 std),0.0,0.0,0.0,0.0,Inputs move steadily outside their normal range. Performance should fall more each window.
+energy_consumption,S2_gradual_drift,4,2.4,outdoor_temperature_c (+2.4 std); occupancy_count (+2.4 std),0.0,0.0,0.0,0.0,Inputs move steadily outside their normal range. Performance should fall more each window.
+energy_consumption,S2_gradual_drift,5,3.0,outdoor_temperature_c (+3.0 std); occupancy_count (+3.0 std),0.0,0.0,0.0,0.0,Inputs move steadily outside their normal range. Performance should fall more each window.
+energy_consumption,S3_sudden_drift,1,0.0,,0.0,0.0,0.0,0.0,Inputs jump outside their normal range at one window. Performance should drop from that window.
+energy_consumption,S3_sudden_drift,2,0.0,,0.0,0.0,0.0,0.0,Inputs jump outside their normal range at one window. Performance should drop from that window.
+energy_consumption,S3_sudden_drift,3,2.5,outdoor_temperature_c (+2.5 std); occupancy_count (+2.5 std),0.0,0.0,0.0,0.0,Inputs jump outside their normal range at one window. Performance should drop from that window.
+energy_consumption,S3_sudden_drift,4,2.5,outdoor_temperature_c (+2.5 std); occupancy_count (+2.5 std),0.0,0.0,0.0,0.0,Inputs jump outside their normal range at one window. Performance should drop from that window.
+energy_consumption,S3_sudden_drift,5,2.5,outdoor_temperature_c (+2.5 std); occupancy_count (+2.5 std),0.0,0.0,0.0,0.0,Inputs jump outside their normal range at one window. Performance should drop from that window.
+energy_consumption,S4_concept_drift,1,0.0,,0.2,0.0,0.0,0.0,Inputs look the same but their link to the target changes. Performance should fall while input drift tests stay quiet.
+energy_consumption,S4_concept_drift,2,0.0,,0.4,0.0,0.0,0.0,Inputs look the same but their link to the target changes. Performance should fall while input drift tests stay quiet.
+energy_consumption,S4_concept_drift,3,0.0,,0.6,0.0,0.0,0.0,Inputs look the same but their link to the target changes. Performance should fall while input drift tests stay quiet.
+energy_consumption,S4_concept_drift,4,0.0,,0.8,0.0,0.0,0.0,Inputs look the same but their link to the target changes. Performance should fall while input drift tests stay quiet.
+energy_consumption,S4_concept_drift,5,0.0,,1.0,0.0,0.0,0.0,Inputs look the same but their link to the target changes. Performance should fall while input drift tests stay quiet.
+energy_consumption,S5_data_quality_decay,1,0.0,,0.0,0.03,0.01,0.1,"Rising missing, corrupted and noisy values. Performance should fall."
+energy_consumption,S5_data_quality_decay,2,0.0,,0.0,0.06,0.02,0.2,"Rising missing, corrupted and noisy values. Performance should fall."
+energy_consumption,S5_data_quality_decay,3,0.0,,0.0,0.09,0.03,0.3,"Rising missing, corrupted and noisy values. Performance should fall."
+energy_consumption,S5_data_quality_decay,4,0.0,,0.0,0.12,0.04,0.4,"Rising missing, corrupted and noisy values. Performance should fall."
+energy_consumption,S5_data_quality_decay,5,0.0,,0.0,0.15,0.05,0.5,"Rising missing, corrupted and noisy values. Performance should fall."
+energy_consumption,S6_benign_shift,1,0.571,occupancy_count (+0.571 std); operating_hours (+0.571 std),0.0,0.0,0.0,0.0,Inputs move but stay inside the normal range and the true rule is unchanged. Performance should hold; any alarm is a false alarm.
+energy_consumption,S6_benign_shift,2,0.353,occupancy_count (+0.353 std); operating_hours (+0.353 std),0.0,0.0,0.0,0.0,Inputs move but stay inside the normal range and the true rule is unchanged. Performance should hold; any alarm is a false alarm.
+energy_consumption,S6_benign_shift,3,-0.353,occupancy_count (-0.353 std); operating_hours (-0.353 std),0.0,0.0,0.0,0.0,Inputs move but stay inside the normal range and the true rule is unchanged. Performance should hold; any alarm is a false alarm.
+energy_consumption,S6_benign_shift,4,-0.571,occupancy_count (-0.571 std); operating_hours (-0.571 std),0.0,0.0,0.0,0.0,Inputs move but stay inside the normal range and the true rule is unchanged. Performance should hold; any alarm is a false alarm.
+energy_consumption,S6_benign_shift,5,-0.0,occupancy_count (-0.0 std); operating_hours (-0.0 std),0.0,0.0,0.0,0.0,Inputs move but stay inside the normal range and the true rule is unchanged. Performance should hold; any alarm is a false alarm.
+housing_value,S1_stable,1,0.0,,0.0,0.0,0.0,0.0,No change. A model should keep its performance.
+housing_value,S1_stable,2,0.0,,0.0,0.0,0.0,0.0,No change. A model should keep its performance.
+housing_value,S1_stable,3,0.0,,0.0,0.0,0.0,0.0,No change. A model should keep its performance.
+housing_value,S1_stable,4,0.0,,0.0,0.0,0.0,0.0,No change. A model should keep its performance.
+housing_value,S1_stable,5,0.0,,0.0,0.0,0.0,0.0,No change. A model should keep its performance.
+housing_value,S2_gradual_drift,1,0.6,floor_area_m2 (+0.6 std); distance_to_city_km (+0.6 std),0.0,0.0,0.0,0.0,Inputs move steadily outside their normal range. Performance should fall more each window.
+housing_value,S2_gradual_drift,2,1.2,floor_area_m2 (+1.2 std); distance_to_city_km (+1.2 std),0.0,0.0,0.0,0.0,Inputs move steadily outside their normal range. Performance should fall more each window.
+housing_value,S2_gradual_drift,3,1.8,floor_area_m2 (+1.8 std); distance_to_city_km (+1.8 std),0.0,0.0,0.0,0.0,Inputs move steadily outside their normal range. Performance should fall more each window.
+housing_value,S2_gradual_drift,4,2.4,floor_area_m2 (+2.4 std); distance_to_city_km (+2.4 std),0.0,0.0,0.0,0.0,Inputs move steadily outside their normal range. Performance should fall more each window.
+housing_value,S2_gradual_drift,5,3.0,floor_area_m2 (+3.0 std); distance_to_city_km (+3.0 std),0.0,0.0,0.0,0.0,Inputs move steadily outside their normal range. Performance should fall more each window.
+housing_value,S3_sudden_drift,1,0.0,,0.0,0.0,0.0,0.0,Inputs jump outside their normal range at one window. Performance should drop from that window.
+housing_value,S3_sudden_drift,2,0.0,,0.0,0.0,0.0,0.0,Inputs jump outside their normal range at one window. Performance should drop from that window.
+housing_value,S3_sudden_drift,3,2.5,floor_area_m2 (+2.5 std); distance_to_city_km (+2.5 std),0.0,0.0,0.0,0.0,Inputs jump outside their normal range at one window. Performance should drop from that window.
+housing_value,S3_sudden_drift,4,2.5,floor_area_m2 (+2.5 std); distance_to_city_km (+2.5 std),0.0,0.0,0.0,0.0,Inputs jump outside their normal range at one window. Performance should drop from that window.
+housing_value,S3_sudden_drift,5,2.5,floor_area_m2 (+2.5 std); distance_to_city_km (+2.5 std),0.0,0.0,0.0,0.0,Inputs jump outside their normal range at one window. Performance should drop from that window.
+housing_value,S4_concept_drift,1,0.0,,0.2,0.0,0.0,0.0,Inputs look the same but their link to the target changes. Performance should fall while input drift tests stay quiet.
+housing_value,S4_concept_drift,2,0.0,,0.4,0.0,0.0,0.0,Inputs look the same but their link to the target changes. Performance should fall while input drift tests stay quiet.
+housing_value,S4_concept_drift,3,0.0,,0.6,0.0,0.0,0.0,Inputs look the same but their link to the target changes. Performance should fall while input drift tests stay quiet.
+housing_value,S4_concept_drift,4,0.0,,0.8,0.0,0.0,0.0,Inputs look the same but their link to the target changes. Performance should fall while input drift tests stay quiet.
+housing_value,S4_concept_drift,5,0.0,,1.0,0.0,0.0,0.0,Inputs look the same but their link to the target changes. Performance should fall while input drift tests stay quiet.
+housing_value,S5_data_quality_decay,1,0.0,,0.0,0.03,0.01,0.1,"Rising missing, corrupted and noisy values. Performance should fall."
+housing_value,S5_data_quality_decay,2,0.0,,0.0,0.06,0.02,0.2,"Rising missing, corrupted and noisy values. Performance should fall."
+housing_value,S5_data_quality_decay,3,0.0,,0.0,0.09,0.03,0.3,"Rising missing, corrupted and noisy values. Performance should fall."
+housing_value,S5_data_quality_decay,4,0.0,,0.0,0.12,0.04,0.4,"Rising missing, corrupted and noisy values. Performance should fall."
+housing_value,S5_data_quality_decay,5,0.0,,0.0,0.15,0.05,0.5,"Rising missing, corrupted and noisy values. Performance should fall."
+housing_value,S6_benign_shift,1,0.571,building_age_years (+0.571 std); crime_rate_index (+0.571 std),0.0,0.0,0.0,0.0,Inputs move but stay inside the normal range and the true rule is unchanged. Performance should hold; any alarm is a false alarm.
+housing_value,S6_benign_shift,2,0.353,building_age_years (+0.353 std); crime_rate_index (+0.353 std),0.0,0.0,0.0,0.0,Inputs move but stay inside the normal range and the true rule is unchanged. Performance should hold; any alarm is a false alarm.
+housing_value,S6_benign_shift,3,-0.353,building_age_years (-0.353 std); crime_rate_index (-0.353 std),0.0,0.0,0.0,0.0,Inputs move but stay inside the normal range and the true rule is unchanged. Performance should hold; any alarm is a false alarm.
+housing_value,S6_benign_shift,4,-0.571,building_age_years (-0.571 std); crime_rate_index (-0.571 std),0.0,0.0,0.0,0.0,Inputs move but stay inside the normal range and the true rule is unchanged. Performance should hold; any alarm is a false alarm.
+housing_value,S6_benign_shift,5,-0.0,building_age_years (-0.0 std); crime_rate_index (-0.0 std),0.0,0.0,0.0,0.0,Inputs move but stay inside the normal range and the true rule is unchanged. Performance should hold; any alarm is a false alarm.
+delivery_time,S1_stable,1,0.0,,0.0,0.0,0.0,0.0,No change. A model should keep its performance.
+delivery_time,S1_stable,2,0.0,,0.0,0.0,0.0,0.0,No change. A model should keep its performance.
+delivery_time,S1_stable,3,0.0,,0.0,0.0,0.0,0.0,No change. A model should keep its performance.
+delivery_time,S1_stable,4,0.0,,0.0,0.0,0.0,0.0,No change. A model should keep its performance.
+delivery_time,S1_stable,5,0.0,,0.0,0.0,0.0,0.0,No change. A model should keep its performance.
+delivery_time,S2_gradual_drift,1,0.6,traffic_index (+0.6 std); weather_severity (+0.6 std),0.0,0.0,0.0,0.0,Inputs move steadily outside their normal range. Performance should fall more each window.
+delivery_time,S2_gradual_drift,2,1.2,traffic_index (+1.2 std); weather_severity (+1.2 std),0.0,0.0,0.0,0.0,Inputs move steadily outside their normal range. Performance should fall more each window.
+delivery_time,S2_gradual_drift,3,1.8,traffic_index (+1.8 std); weather_severity (+1.8 std),0.0,0.0,0.0,0.0,Inputs move steadily outside their normal range. Performance should fall more each window.
+delivery_time,S2_gradual_drift,4,2.4,traffic_index (+2.4 std); weather_severity (+2.4 std),0.0,0.0,0.0,0.0,Inputs move steadily outside their normal range. Performance should fall more each window.
+delivery_time,S2_gradual_drift,5,3.0,traffic_index (+3.0 std); weather_severity (+3.0 std),0.0,0.0,0.0,0.0,Inputs move steadily outside their normal range. Performance should fall more each window.
+delivery_time,S3_sudden_drift,1,0.0,,0.0,0.0,0.0,0.0,Inputs jump outside their normal range at one window. Performance should drop from that window.
+delivery_time,S3_sudden_drift,2,0.0,,0.0,0.0,0.0,0.0,Inputs jump outside their normal range at one window. Performance should drop from that window.
+delivery_time,S3_sudden_drift,3,2.5,traffic_index (+2.5 std); weather_severity (+2.5 std),0.0,0.0,0.0,0.0,Inputs jump outside their normal range at one window. Performance should drop from that window.
+delivery_time,S3_sudden_drift,4,2.5,traffic_index (+2.5 std); weather_severity (+2.5 std),0.0,0.0,0.0,0.0,Inputs jump outside their normal range at one window. Performance should drop from that window.
+delivery_time,S3_sudden_drift,5,2.5,traffic_index (+2.5 std); weather_severity (+2.5 std),0.0,0.0,0.0,0.0,Inputs jump outside their normal range at one window. Performance should drop from that window.
+delivery_time,S4_concept_drift,1,0.0,,0.2,0.0,0.0,0.0,Inputs look the same but their link to the target changes. Performance should fall while input drift tests stay quiet.
+delivery_time,S4_concept_drift,2,0.0,,0.4,0.0,0.0,0.0,Inputs look the same but their link to the target changes. Performance should fall while input drift tests stay quiet.
+delivery_time,S4_concept_drift,3,0.0,,0.6,0.0,0.0,0.0,Inputs look the same but their link to the target changes. Performance should fall while input drift tests stay quiet.
+delivery_time,S4_concept_drift,4,0.0,,0.8,0.0,0.0,0.0,Inputs look the same but their link to the target changes. Performance should fall while input drift tests stay quiet.
+delivery_time,S4_concept_drift,5,0.0,,1.0,0.0,0.0,0.0,Inputs look the same but their link to the target changes. Performance should fall while input drift tests stay quiet.
+delivery_time,S5_data_quality_decay,1,0.0,,0.0,0.03,0.01,0.1,"Rising missing, corrupted and noisy values. Performance should fall."
+delivery_time,S5_data_quality_decay,2,0.0,,0.0,0.06,0.02,0.2,"Rising missing, corrupted and noisy values. Performance should fall."
+delivery_time,S5_data_quality_decay,3,0.0,,0.0,0.09,0.03,0.3,"Rising missing, corrupted and noisy values. Performance should fall."
+delivery_time,S5_data_quality_decay,4,0.0,,0.0,0.12,0.04,0.4,"Rising missing, corrupted and noisy values. Performance should fall."
+delivery_time,S5_data_quality_decay,5,0.0,,0.0,0.15,0.05,0.5,"Rising missing, corrupted and noisy values. Performance should fall."
+delivery_time,S6_benign_shift,1,0.571,package_weight_kg (+0.571 std); number_of_stops (+0.571 std),0.0,0.0,0.0,0.0,Inputs move but stay inside the normal range and the true rule is unchanged. Performance should hold; any alarm is a false alarm.
+delivery_time,S6_benign_shift,2,0.353,package_weight_kg (+0.353 std); number_of_stops (+0.353 std),0.0,0.0,0.0,0.0,Inputs move but stay inside the normal range and the true rule is unchanged. Performance should hold; any alarm is a false alarm.
+delivery_time,S6_benign_shift,3,-0.353,package_weight_kg (-0.353 std); number_of_stops (-0.353 std),0.0,0.0,0.0,0.0,Inputs move but stay inside the normal range and the true rule is unchanged. Performance should hold; any alarm is a false alarm.
+delivery_time,S6_benign_shift,4,-0.571,package_weight_kg (-0.571 std); number_of_stops (-0.571 std),0.0,0.0,0.0,0.0,Inputs move but stay inside the normal range and the true rule is unchanged. Performance should hold; any alarm is a false alarm.
+delivery_time,S6_benign_shift,5,-0.0,package_weight_kg (-0.0 std); number_of_stops (-0.0 std),0.0,0.0,0.0,0.0,Inputs move but stay inside the normal range and the true rule is unchanged. Performance should hold; any alarm is a false alarm.
