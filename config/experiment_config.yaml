@@ -1,0 +1,66 @@
+# ============================================================
+# Data Decay Index (DDI) - central experiment configuration
+# Every module reads its settings from this file.
+# ============================================================
+
+project_name: "Data Decay Index"
+
+# "development" = small and fast for building/testing
+# "final"       = full size for the experiments in the report
+run_mode: "development"
+
+random_seeds: [11, 22, 33, 44, 55]
+
+row_counts:
+  development:
+    reference_rows: 4000
+    window_rows: 1000
+  final:
+    reference_rows: 20000
+    window_rows: 10000
+
+# The reference period (W0) is split so the model is never
+# evaluated on the same rows it was trained on.
+reference_split:
+  training_share: 0.6
+  reference_holdout_share: 0.4
+
+monitoring_windows: 5
+
+profiles:
+  classification: ["credit_default", "customer_churn", "predictive_maintenance"]
+  regression: ["energy_consumption", "housing_value", "delivery_time"]
+
+scenarios:
+  - "S1_stable"
+  - "S2_gradual_drift"
+  - "S3_sudden_drift"
+  - "S4_concept_drift"
+  - "S5_data_quality_decay"
+  - "S6_benign_shift"
+
+sudden_drift_starts_at_window: 3
+
+models:
+  classification: ["logistic_regression", "random_forest", "gradient_boosting"]
+  regression: ["linear_regression", "random_forest", "gradient_boosting"]
+
+# Starting hypothesis: equal weights (tested later in ablation)
+dimension_weights:
+  D1_distribution: 0.2
+  D2_feature_relevance: 0.2
+  D3_feature_target: 0.2
+  D4_performance: 0.2
+  D5_uncertainty: 0.2
+
+null_bootstrap_samples: 200
+ddi_alert_threshold: 50
+
+# A window counts as "truly decayed" when the model's
+# performance has dropped by at least this share.
+true_decay_performance_drop: 0.10
+
+real_dataset:
+  name: "electricity"
+  openml_id: 151
+  source_url: "https://www.openml.org/d/151"
