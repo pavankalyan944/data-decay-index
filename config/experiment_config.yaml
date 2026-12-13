@@ -53,7 +53,29 @@ dimension_weights:
   D4_performance: 0.2
   D5_uncertainty: 0.2
 
-null_bootstrap_samples: 200
+# ----- Scoring (Section 4) -----
+
+# How many "nothing has changed" windows are simulated (by resampling the
+# reference holdout) to learn the normal noise level of every dimension.
+null_bootstrap_samples:
+  development: 30
+  final: 50
+
+# Raw value of each dimension that counts as SEVERE decay (score 100).
+#   D1: mean PSI 0.25 = industry rule of thumb for a significant shift
+#   D2: 30% of the model's importance has moved to other features
+#   D3: total change in information equals all the original information
+#   D4: model performance 20% worse than normal
+#   D5: average uncertainty changed by 30% (up or down)
+severity_anchors:
+  D1_distribution: 0.25
+  D2_feature_relevance: 0.30
+  D3_feature_target: 1.00
+  D4_performance: 0.20
+  D5_uncertainty: 0.30
+
+# DDI levels:   below 25 = STABLE,   25 to 49 = WATCH,   50 and above = ALERT
+ddi_watch_threshold: 25
 ddi_alert_threshold: 50
 
 # A window counts as "truly decayed" when the model's

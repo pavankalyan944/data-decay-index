@@ -40,7 +40,12 @@ DIMENSION_NAME = "D3_feature_target"
 
 def calculate_mutual_information(data_table, feature_names, task_type, fill_values, seed):
     """Mutual information between every feature and the target."""
-    sampled_table = take_row_sample(data_table, MAXIMUM_ROWS_FOR_SLOW_METHODS, seed)
+    # Remove exact duplicate rows first. The mutual-information estimator looks at the
+    # distance to the nearest rows; an exact duplicate sits at distance zero and makes
+    # the estimate far too large. (Real windows almost never contain exact duplicates,
+    # but the resampled "no-change" windows used for calibration do.)
+    unique_table = data_table.drop_duplicates()
+    sampled_table = take_row_sample(unique_table, MAXIMUM_ROWS_FOR_SLOW_METHODS, seed)
     features = sampled_table[feature_names].copy()
 
     # Mutual information cannot handle missing values: fill them with the normal median
