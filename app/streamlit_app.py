@@ -44,7 +44,7 @@ from ddi.app_service import (
 )
 from ddi.config_loader import get_all_profile_names, load_configuration
 from ddi.data.profiles import get_profile
-from ddi.dimensions.common import DIMENSION_DISPLAY_NAMES, DIMENSION_NAMES
+from ddi.dimensions.common import DIMENSION_NAMES
 from ddi.models.model_factory import get_model_display_name
 from ddi.storage.history_store import delete_history, list_projects, load_history, save_monitoring_result
 from ddi.storage.report_builder import build_html_report, build_markdown_report, collect_feature_drift_rows
@@ -75,6 +75,16 @@ st.set_page_config(page_title="Data Decay Index", page_icon="📉", layout="wide
 # =====================================================================
 # Session state (what the app remembers while it is open)
 # =====================================================================
+
+def describe_profile_option(profile_name):
+    """How a profile is shown in the drop-down list, e.g. 'credit_default  (classification)'."""
+    return f"{profile_name}  ({get_profile(profile_name)['task_type']})"
+
+
+def describe_scenario_option(scenario_name):
+    """How a scenario is shown in the drop-down list, e.g. 'S4 Concept drift'."""
+    return SCENARIO_DISPLAY_NAMES[scenario_name]
+
 
 def initialise_session_state():
     defaults = {
@@ -271,7 +281,7 @@ def page_setup():
     if source == "Synthetic benchmark profile":
         profile_names = get_all_profile_names(configuration)
         profile_name = st.selectbox("Profile", profile_names,
-                                    format_func=lambda name: f"{name}  ({get_profile(name)['task_type']})")
+                                    format_func=describe_profile_option)
         profile = get_profile(profile_name)
         st.caption(f"{profile['business_description']}  Target: {profile['target_description']}.")
         seed = st.selectbox("Random seed", configuration["random_seeds"])
@@ -298,8 +308,12 @@ def page_setup():
             target_column = st.selectbox("Target column", list(uploaded_table.columns),
                                          index=len(uploaded_table.columns) - 1)
             guessed = guess_task_type(uploaded_table[target_column])
+            if guessed == "classification":
+                guessed_position = 0
+            else:
+                guessed_position = 1
             task_type = st.radio("Task type", ["classification", "regression"],
-                                 index=0 if guessed == "classification" else 1, horizontal=True)
+                                 index=guessed_position, horizontal=True)
             if st.button("Train the three models", type="primary"):
                 with st.spinner("Training models on your data..."):
                     try:
@@ -337,7 +351,7 @@ def page_monitor_window():
     if setup["data_source"] == "synthetic":
         column_a, column_b = st.columns(2)
         scenario_name = column_a.selectbox("Scenario", configuration["scenarios"],
-                                           format_func=lambda name: SCENARIO_DISPLAY_NAMES[name])
+                                           format_func=describe_scenario_option)
         window_number = column_b.selectbox("Window", [1, 2, 3, 4, 5], index=4)
         labels_available = st.toggle("True labels are available for this window", value=True,
                                      help="Switch off to see label-free mode (D1 + D5 only).")
@@ -404,7 +418,7 @@ def page_scenario_timeline():
     model_name = choose_model(setup, "timeline_model")
     if setup["data_source"] == "synthetic":
         scenario_name = st.selectbox("Scenario", configuration["scenarios"], index=3,
-                                     format_func=lambda name: SCENARIO_DISPLAY_NAMES[name])
+                                     format_func=describe_scenario_option)
     else:
         scenario_name = "real_world"
         st.caption("ELEC2: the five windows follow each other in time.")
@@ -483,7 +497,10 @@ def page_history():
         st.stop()
 
     chosen_project = st.selectbox("Project", ["All projects"] + projects)
-    project_filter = None if chosen_project == "All projects" else chosen_project
+    if chosen_project == "All projects":
+        project_filter = None
+    else:
+        project_filter = chosen_project
     history_table = load_history(project_name=project_filter)
     st.caption(f"{len(history_table)} saved runs.")
 
@@ -538,7 +555,10 @@ def page_experiment_results():
         ("Diagnosis accuracy", "table6_diagnosis_accuracy.csv"),
         ("ELEC2 real-world", "table8_elec2.csv"),
     ]
-    tabs = st.tabs(["Figures"] + [title for title, _ in table_files])
+    tab_titles = ["Figures"]
+    for title, file_name in table_files:
+        tab_titles.append(title)
+    tabs = st.tabs(tab_titles)
     with tabs[0]:
         for figure_file in sorted(figures_folder.glob("*.png")):
             st.image(str(figure_file), width="stretch")

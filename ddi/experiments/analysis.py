@@ -51,6 +51,21 @@ from ddi.models.model_factory import get_model_display_name
 RAW_RUNS_FOLDER = PROJECT_ROOT_FOLDER / "results" / "raw_runs"
 REAL_WORLD_SCENARIO = "real_world"
 
+
+def to_display_names(scenario_names):
+    """Turn internal scenario names (S4_concept_drift) into readable ones (S4 Concept drift)."""
+    display_names = []
+    for scenario_name in scenario_names:
+        display_names.append(SCENARIO_DISPLAY_NAMES[scenario_name])
+    return display_names
+
+
+def safe_share(count, total):
+    """count / total, or 'not a number' when total is 0."""
+    if total == 0:
+        return float("nan")
+    return count / total
+
 SCENARIO_DISPLAY_NAMES = {
     "S1_stable": "S1 Stable",
     "S2_gradual_drift": "S2 Gradual drift",
@@ -186,7 +201,7 @@ def build_alert_rate_by_scenario_table(synthetic_rows):
     table["truly_decayed_share"] = synthetic_rows.groupby("scenario_name")["is_true_decay"].mean()
     for method_name in LABEL_FREE_METHODS + LABELLED_METHODS:
         table[METHOD_DISPLAY_NAMES[method_name]] = synthetic_rows.groupby("scenario_name")[f"alert_{method_name}"].mean()
-    table.index = [SCENARIO_DISPLAY_NAMES[name] for name in table.index]
+    table.index = to_display_names(table.index)
     return table
 
 
@@ -222,8 +237,8 @@ def build_lead_time_table(synthetic_rows):
         table_rows.append({
             "method": METHOD_DISPLAY_NAMES[method_name],
             "decaying_runs": decaying_runs,
-            "warned_early_or_on_time": early_or_on_time_runs / decaying_runs if decaying_runs else float("nan"),
-            "missed_completely": missed_runs / decaying_runs if decaying_runs else float("nan"),
+            "warned_early_or_on_time": safe_share(early_or_on_time_runs, decaying_runs),
+            "missed_completely": safe_share(missed_runs, decaying_runs),
             "mean_lead_time_in_windows": mean_lead_time,
         })
     return pd.DataFrame(table_rows)
@@ -296,7 +311,7 @@ def build_diagnosis_tables(synthetic_rows):
                           "diagnosis_accuracy": harmless["diagnosis_full"].isin(EXPECTED_DIAGNOSIS_WHEN_HARMLESS).mean()})
 
     confusion = pd.crosstab(synthetic_rows["scenario_name"], synthetic_rows["diagnosis_full"])
-    confusion.index = [SCENARIO_DISPLAY_NAMES[name] for name in confusion.index]
+    confusion.index = to_display_names(confusion.index)
     return pd.DataFrame(accuracy_rows), confusion
 
 
@@ -415,7 +430,7 @@ def figure_dimension_heatmap(synthetic_rows, figures_folder, run_mode):
         score_columns.append(f"{dimension_name}_score")
     means = synthetic_rows.groupby("scenario_name")[score_columns].mean()
     means = means.loc[list(SCENARIO_DISPLAY_NAMES.keys())]
-    means.index = [SCENARIO_DISPLAY_NAMES[name] for name in means.index]
+    means.index = to_display_names(means.index)
     means.columns = ["D1\nDistribution", "D2\nRelevance", "D3\nFeature-target", "D4\nPerformance", "D5\nUncertainty"]
 
     figure, axis = plt.subplots(figsize=(8, 4.2))
@@ -503,8 +518,12 @@ def figure_model_comparison(model_table, figures_folder, run_mode):
     figure, axes = plt.subplots(1, 2, figsize=(12, 4))
     for axis, task_type in zip(axes, ["classification", "regression"]):
         task_table = model_table.loc[task_type].copy() * 100
-        task_table = task_table.loc[[name for name in SCENARIO_DISPLAY_NAMES if name in task_table.index]]
-        task_table.index = [SCENARIO_DISPLAY_NAMES[name] for name in task_table.index]
+        scenarios_present = []
+        for scenario_name in SCENARIO_DISPLAY_NAMES:
+            if scenario_name in task_table.index:
+                scenarios_present.append(scenario_name)
+        task_table = task_table.loc[scenarios_present]
+        task_table.index = to_display_names(task_table.index)
         ordered_columns = []
         for model_name in ["logistic_regression", "linear_regression", "random_forest", "gradient_boosting"]:
             if model_name in task_table.columns:
