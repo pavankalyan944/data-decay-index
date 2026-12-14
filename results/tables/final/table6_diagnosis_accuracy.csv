@@ -1,0 +1,6 @@
+scenario,windows_with_true_decay,expected_diagnosis,diagnosis_accuracy
+S2 Gradual drift,167,HARMFUL_DATA_DRIFT,0.8802395209580839
+S3 Sudden drift,119,HARMFUL_DATA_DRIFT,0.9915966386554622
+S4 Concept drift,218,CONCEPT_DRIFT,0.7981651376146789
+S5 Data-quality decay,187,DATA_QUALITY,0.8556149732620321
+S1 + S6 (no decay),0,STABLE / HARMLESS_DRIFT,1.0
