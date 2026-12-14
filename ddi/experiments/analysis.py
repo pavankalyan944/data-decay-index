@@ -66,7 +66,7 @@ EXPECTED_DIAGNOSIS_WHEN_DECAYED = {
     "S4_concept_drift": ["CONCEPT_DRIFT"],
     "S5_data_quality_decay": ["DATA_QUALITY"],
 }
-EXPECTED_DIAGNOSIS_WHEN_HARMLESS = ["STABLE", "HARMLESS_DRIFT"]
+EXPECTED_DIAGNOSIS_WHEN_HARMLESS = ["STABLE", "HARMLESS_DRIFT", "MINOR_CHANGES"]
 
 # ----- Chart style (validated reference palette, light mode) -----
 SERIES_COLOURS = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]

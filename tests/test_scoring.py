@@ -214,3 +214,13 @@ def test_flattened_row(credit_setup):
     assert "ddi_score" in row and "diagnosis_code" in row
     for dimension_name in DIMENSION_NAMES:
         assert f"{dimension_name}_score" in row
+
+
+def test_watch_level_without_a_severe_dimension_is_minor_changes():
+    from ddi.scoring.explanations import diagnose_decay_type
+    moderate_scores = {"D1_distribution": 30.0, "D2_feature_relevance": 40.0, "D3_feature_target": 35.0,
+                       "D4_performance": 40.0, "D5_uncertainty": 10.0}
+    available = {name: True for name in DIMENSION_NAMES}
+    empty_measurement = {"dimension_results": {"D1_distribution": {"is_available": False}}}
+    assert diagnose_decay_type(moderate_scores, available, empty_measurement, ddi_score=31) == "MINOR_CHANGES"
+    assert diagnose_decay_type(moderate_scores, available, empty_measurement, ddi_score=10) == "STABLE"

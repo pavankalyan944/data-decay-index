@@ -19,9 +19,11 @@ Diagnosis rules (a dimension counts as "high" at a score of 50 or more,
     performance measured but NOT high:
         inputs (D1) or uncertainty (D5) high     -> HARMLESS_DRIFT
         relationships (D2/D3) high               -> EARLY_RELATIONSHIP_CHANGE
+        DDI at WATCH level or above              -> MINOR_CHANGES
         otherwise                                -> STABLE
     performance not measurable yet (no labels):
         inputs (D1) or uncertainty (D5) high     -> UNCONFIRMED_DRIFT
+        DDI at WATCH level or above              -> MINOR_CHANGES
         otherwise                                -> NO_SIGN_OF_DECAY_YET
 """
 
@@ -62,6 +64,10 @@ DIAGNOSES = {
         "title": "Early relationship change",
         "action": "Feature-target relationships are shifting before performance has dropped. Watch closely.",
     },
+    "MINOR_CHANGES": {
+        "title": "Minor changes",
+        "action": "Several dimensions show small changes but none is severe yet. Watch the next windows.",
+    },
     "STABLE": {
         "title": "Stable",
         "action": "No meaningful change. No action needed.",
@@ -97,8 +103,14 @@ def get_largest_missing_share(measurement):
     return largest_share
 
 
-def diagnose_decay_type(dimension_scores, dimension_available, measurement):
-    """Return the diagnosis code (one of the keys in DIAGNOSES)."""
+def diagnose_decay_type(dimension_scores, dimension_available, measurement, ddi_score=None, watch_threshold=25.0):
+    """
+    Return the diagnosis code (one of the keys in DIAGNOSES).
+    If no single dimension is high but the overall DDI has reached the WATCH level,
+    the window is called MINOR_CHANGES instead of STABLE / NO_SIGN_OF_DECAY_YET.
+    """
+    overall_watch = ddi_score is not None and not math.isnan(ddi_score) and ddi_score >= watch_threshold
+
     any_available = False
     for is_available in dimension_available.values():
         if is_available:
@@ -128,10 +140,14 @@ def diagnose_decay_type(dimension_scores, dimension_available, measurement):
             return "HARMLESS_DRIFT"
         if relationships_high:
             return "EARLY_RELATIONSHIP_CHANGE"
+        if overall_watch:
+            return "MINOR_CHANGES"
         return "STABLE"
 
     if is_high(d1_score) or is_high(d5_score):
         return "UNCONFIRMED_DRIFT"
+    if overall_watch:
+        return "MINOR_CHANGES"
     return "NO_SIGN_OF_DECAY_YET"
 
 

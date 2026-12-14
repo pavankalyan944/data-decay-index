@@ -137,7 +137,9 @@ def score_window(measurement, calibration, configuration, weights=None, previous
             change_from_previous = ddi_score - previous_score_result["ddi_score"]
         biggest_mover = find_biggest_mover(dimension_scores, previous_score_result["dimension_scores"])
 
-    diagnosis_code = diagnose_decay_type(dimension_scores, dimension_available, measurement)
+    diagnosis_code = diagnose_decay_type(dimension_scores, dimension_available, measurement,
+                                         ddi_score=ddi_score,
+                                         watch_threshold=configuration["ddi_watch_threshold"])
 
     unavailable_reasons = {}
     for dimension_name in DIMENSION_NAMES:
